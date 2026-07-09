@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup · The Group Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body><div style="background:rgba(255,122,69,0.14);border-bottom:1px solid rgba(255,122,69,0.4);color:#FF7A45;font:600 12px Inter,sans-serif;text-align:center;padding:8px 12px;">Static UI preview of Wildcard Hoops — buttons and forms are inert; the real app runs on Flask.</div>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">W</span> Wildcard&nbsp;Hoops
+  </a>
+  
+  <a class="topbar-user" href="#">demo · log out</a>
+  
+</header>
+
+
+  
+
+
+<main class="page">
+  
+<div class="row" style="margin-bottom:6px;">
+  <h1>Set Lineup</h1>
+  <span class="pill">Week 1</span>
+</div>
+<p class="muted small" style="margin-bottom:16px;">Ember Alerts · start 5 of 8</p>
+
+
+<div class="card raised row" style="margin-bottom:16px;">
+  <div class="row" style="justify-content:flex-start;gap:10px;">
+    <span style="font-size:1.4rem;">🎩</span>
+    <div>
+      <div class="player-name" style="color:var(--ember);">Dime Time</div>
+      <div class="player-meta">Assists worth double.</div>
+    </div>
+  </div>
+  <span class="pill ember">wildcard</span>
+</div>
+
+
+
+
+
+
+<form method="POST" id="lineup-form">
+  <div id="roster">
+    
+    <label class="player-row slot starter">
+      <input type="checkbox" name="starters" value="24"
+             checked
+             >
+      <span class="pos-badge">F</span>
+      <span style="flex:1;">
+        <span class="player-name">Paolo Banchero</span>
+        <span class="player-meta">ORL</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot starter">
+      <input type="checkbox" name="starters" value="8"
+             checked
+             >
+      <span class="pos-badge">G</span>
+      <span style="flex:1;">
+        <span class="player-name">Stephen Curry</span>
+        <span class="player-meta">GSW</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot starter">
+      <input type="checkbox" name="starters" value="9"
+             checked
+             >
+      <span class="pos-badge">F</span>
+      <span style="flex:1;">
+        <span class="player-name">Kevin Durant</span>
+        <span class="player-meta">HOU</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot starter">
+      <input type="checkbox" name="starters" value="1"
+             checked
+             >
+      <span class="pos-badge">C</span>
+      <span style="flex:1;">
+        <span class="player-name">Nikola Jokic</span>
+        <span class="player-meta">DEN</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot starter">
+      <input type="checkbox" name="starters" value="16"
+             checked
+             >
+      <span class="pos-badge">C</span>
+      <span style="flex:1;">
+        <span class="player-name">Karl-Anthony Towns</span>
+        <span class="player-meta">NYK</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot ">
+      <input type="checkbox" name="starters" value="39"
+             
+             >
+      <span class="pos-badge">F</span>
+      <span style="flex:1;">
+        <span class="player-name">Ace Bailey</span>
+        <span class="player-meta">UTA · <span class="pill mint" style="padding:0 6px;">R</span></span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot ">
+      <input type="checkbox" name="starters" value="26"
+             
+             >
+      <span class="pos-badge">F</span>
+      <span style="flex:1;">
+        <span class="player-name">Scottie Barnes</span>
+        <span class="player-meta">TOR</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+    <label class="player-row slot ">
+      <input type="checkbox" name="starters" value="32"
+             
+             >
+      <span class="pos-badge">F</span>
+      <span style="flex:1;">
+        <span class="player-name">Lauri Markkanen</span>
+        <span class="player-meta">UTA</span>
+      </span>
+      <span class="slot-state"></span>
+    </label>
+    
+  </div>
+  
+  <div class="lineup-bar">
+    <span class="lb-count"><span id="count">0</span>/5 starters</span>
+    <button class="btn" type="submit" id="save-btn">Save lineup</button>
+  </div>
+  
+</form>
+
+</main>
+
+
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item ">
+    <span class="nav-ico">▦</span>League
+  </a>
+  <a href="matchups.html" class="nav-item ">
+    <span class="nav-ico">⚔</span>Matchup
+  </a>
+  <a href="lineup.html" class="nav-item active">
+    <span class="nav-ico">⬒</span>Lineup
+  </a>
+  
+  <a href="trades.html" class="nav-item ">
+    <span class="nav-ico">⇄</span>Trades
+  </a>
+  
+  <a href="players.html" class="nav-item ">
+    <span class="nav-ico">☰</span>Players
+  </a>
+  <a href="wildcards.html" class="nav-item ">
+    <span class="nav-ico">✦</span>Wildcards
+  </a>
+</nav>
+
+
+<script>
+  const required = 5;
+  const boxes = [...document.querySelectorAll('#roster input[type=checkbox]')];
+  const countEl = document.getElementById('count');
+  const saveBtn = document.getElementById('save-btn');
+
+  function refresh() {
+    const n = boxes.filter(b => b.checked).length;
+    if (countEl) countEl.textContent = n;
+    if (saveBtn) saveBtn.disabled = n !== required;
+    boxes.forEach(b => {
+      b.closest('.slot').classList.toggle('starter', b.checked);
+      // once the lineup is full, grey out the rest
+      b.closest('.slot').classList.toggle('unavailable', !b.checked && n >= required);
+    });
+  }
+  boxes.forEach(b => b.addEventListener('change', refresh));
+  refresh();
+</script>
+
+</body>
+</html>
